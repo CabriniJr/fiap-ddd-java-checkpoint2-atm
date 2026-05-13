@@ -2,7 +2,11 @@ package br.com.fiapbank.model;
 
 import java.util.Objects;
 
+// representa o cliente do banco; o nome eh obrigatorio e validado aqui
+// para que nenhuma instancia de Cliente nasca invalida.
 public class Cliente extends BaseEntity {
+
+    private static final String REGEX_NOME = "[a-zA-ZÀ-ú ]+";
 
     private final String nomeCompleto;
 
@@ -11,7 +15,11 @@ public class Cliente extends BaseEntity {
         if (nomeCompleto == null || nomeCompleto.isBlank()) {
             throw new IllegalArgumentException("Nome completo eh obrigatorio.");
         }
-        this.nomeCompleto = nomeCompleto.trim();
+        String tratado = nomeCompleto.trim();
+        if (!tratado.matches(REGEX_NOME)) {
+            throw new IllegalArgumentException("Nome deve conter somente letras e espacos.");
+        }
+        this.nomeCompleto = tratado;
     }
 
     public String getNomeCompleto() {

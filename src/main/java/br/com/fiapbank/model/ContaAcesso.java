@@ -2,9 +2,15 @@ package br.com.fiapbank.model;
 
 import java.util.Objects;
 
+// VO de acesso: guarda a senha do cliente, conta tentativas erradas e
+// bloqueia o acesso quando atinge o limite. A politica de senha forte
+// (regra de dominio) tambem vive aqui.
 public class ContaAcesso {
 
     public static final Integer MAXIMO_TENTATIVAS = 3;
+
+    private static final String REGEX_SENHA =
+            "^(?=.*[0-9])(?=.*[A-Z])(?=.*[!@#$%^&*()\\-_+=?><]).{8,}$";
 
     private final String senha;
     private Integer tentativas;
@@ -13,6 +19,10 @@ public class ContaAcesso {
     public ContaAcesso(String senha) {
         if (senha == null || senha.isBlank()) {
             throw new IllegalArgumentException("Senha eh obrigatoria.");
+        }
+        if (!senha.matches(REGEX_SENHA)) {
+            throw new IllegalArgumentException(
+                    "Senha invalida: minimo 8 caracteres com numero, maiuscula e especial.");
         }
         this.senha = senha;
         this.tentativas = 0;
