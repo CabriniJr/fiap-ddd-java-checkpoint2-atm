@@ -117,7 +117,7 @@ public abstract class Conta extends BaseEntity {
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return Boolean.TRUE;
-        if (obj == null || !(obj instanceof Conta)) return Boolean.FALSE;
+        if (obj == null || getClass() != obj.getClass()) return Boolean.FALSE;
         Conta outra = (Conta) obj;
         return Objects.equals(getId(), outra.getId());
     }

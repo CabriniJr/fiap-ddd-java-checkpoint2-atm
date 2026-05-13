@@ -3,15 +3,13 @@ package br.com.fiapbank;
 import br.com.fiapbank.infrastructure.ContaRepository;
 import br.com.fiapbank.presentation.TelaInicial;
 
-import java.util.Scanner;
-
+// ponto de entrada do FIAP Bank ATM: cria o repositorio em memoria
+// e delega a interacao para a camada de apresentacao.
 public class Main {
 
     public static void main(String[] args) {
         ContaRepository repositorio = new ContaRepository();
-        try (Scanner leitor = new Scanner(System.in)) {
-            TelaInicial tela = new TelaInicial(repositorio, leitor);
-            tela.iniciar();
-        }
+        TelaInicial tela = new TelaInicial(repositorio);
+        tela.iniciar();
     }
 }

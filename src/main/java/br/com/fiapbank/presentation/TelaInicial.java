@@ -1,30 +1,28 @@
 package br.com.fiapbank.presentation;
 
 import br.com.fiapbank.application.AutorizacaoService;
-import br.com.fiapbank.application.ContaFactory;
+import br.com.fiapbank.application.CadastroService;
 import br.com.fiapbank.application.ContaService;
 import br.com.fiapbank.infrastructure.ContaRepository;
-import br.com.fiapbank.model.Cliente;
 import br.com.fiapbank.model.Conta;
-import br.com.fiapbank.model.ContaAcesso;
-import br.com.fiapbank.model.Dinheiro;
 
 import java.util.Optional;
 import java.util.Scanner;
 
+// tela de login/cadastro/sair. apenas captura o que o usuario digita
+// e repassa para a camada de aplicacao; nenhuma regra financeira aqui.
 public class TelaInicial {
 
     private static final String SEPARADOR = "─".repeat(50);
-    private static final String REGEX_NOME = "[a-zA-ZÀ-ú ]+";
-    private static final String REGEX_SENHA =
-            "^(?=.*[0-9])(?=.*[A-Z])(?=.*[!@#$%^&*()\\-_+=?><]).{8,}$";
 
     private final ContaRepository repositorio;
+    private final CadastroService cadastroService;
     private final Scanner leitor;
 
-    public TelaInicial(ContaRepository repositorio, Scanner leitor) {
+    public TelaInicial(ContaRepository repositorio) {
         this.repositorio = repositorio;
-        this.leitor = leitor;
+        this.cadastroService = new CadastroService(repositorio);
+        this.leitor = new Scanner(System.in);
     }
 
     public void iniciar() {
@@ -48,36 +46,29 @@ public class TelaInicial {
         System.out.println(Mensagens.CADASTRO_NOME.getTexto());
         System.out.print("-> ");
         String nome = leitor.nextLine().trim();
-        if (!validarNome(nome)) return;
-        if (Boolean.TRUE.equals(repositorio.existePorNome(nome))) {
-            System.out.println("  ✘ Ja existe uma conta para este cliente.");
-            return;
-        }
 
         System.out.println(Mensagens.CADASTRO_SENHA.getTexto());
         System.out.print("-> ");
         String senha = leitor.nextLine();
-        if (!validarSenha(senha)) return;
 
         System.out.println(Mensagens.CADASTRO_TIPO_CONTA.getTexto());
         System.out.print("-> ");
         String tipo = leitor.nextLine().trim();
 
+        // validações de nome/senha vêm do model (Cliente e ContaAcesso);
+        // aqui só capturamos a exception e mostramos a mensagem.
         try {
-            Cliente cliente = new Cliente(nome);
-            ContaAcesso acesso = new ContaAcesso(senha);
-            Conta conta;
-            ContaFactory fabrica = ContaFactory.getInstance();
             switch (tipo) {
-                case "1" -> conta = fabrica.criarContaCorrente(cliente, acesso, Dinheiro.ZERO);
-                case "2" -> conta = fabrica.criarContaPoupanca(cliente, acesso, Dinheiro.ZERO);
-                default -> {
-                    System.out.println("  ✘ Tipo de conta invalido.");
-                    return;
+                case "1" -> {
+                    cadastroService.cadastrarContaCorrente(nome, senha);
+                    System.out.println("  ✔ Conta Corrente criada com sucesso.");
                 }
+                case "2" -> {
+                    cadastroService.cadastrarContaPoupanca(nome, senha);
+                    System.out.println("  ✔ Conta Poupanca criada com sucesso.");
+                }
+                default -> System.out.println("  ✘ Tipo de conta invalido.");
             }
-            repositorio.salvar(conta);
-            System.out.printf("  ✔ Conta criada para %s.%n", cliente.obterPrimeiroNome());
         } catch (RuntimeException e) {
             System.out.println("  ✘ " + e.getMessage());
         }
@@ -122,25 +113,5 @@ public class TelaInicial {
         TerminalBancarioController controller =
                 new TerminalBancarioController(contaService, autorizacao, leitor);
         controller.exibirMenuPrincipal();
-    }
-
-    private Boolean validarNome(String nome) {
-        if (nome == null || nome.isBlank()) {
-            System.out.println("  ✘ Nome invalido.");
-            return Boolean.FALSE;
-        }
-        if (!nome.matches(REGEX_NOME)) {
-            System.out.println("  ✘ Nome deve conter somente letras e espacos.");
-            return Boolean.FALSE;
-        }
-        return Boolean.TRUE;
-    }
-
-    private Boolean validarSenha(String senha) {
-        if (senha == null || !senha.matches(REGEX_SENHA)) {
-            System.out.println("  ✘ Senha nao atende aos requisitos.");
-            return Boolean.FALSE;
-        }
-        return Boolean.TRUE;
     }
 }
