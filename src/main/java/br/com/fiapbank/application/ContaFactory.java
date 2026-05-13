@@ -7,18 +7,17 @@ import br.com.fiapbank.model.ContaCorrente;
 import br.com.fiapbank.model.ContaPoupanca;
 import br.com.fiapbank.model.Dinheiro;
 
+// singleton: so existe uma fabrica de contas no sistema (inicializacao eager,
+// segura em qualquer cenario de inicializacao da JVM).
 public class ContaFactory {
 
-    private static ContaFactory instance;
+    private static final ContaFactory INSTANCE = new ContaFactory();
 
     private ContaFactory() {
     }
 
     public static ContaFactory getInstance() {
-        if (instance == null) {
-            instance = new ContaFactory();
-        }
-        return instance;
+        return INSTANCE;
     }
 
     public Conta criarContaCorrente(Cliente cliente, ContaAcesso acesso, Dinheiro saldoInicial) {
