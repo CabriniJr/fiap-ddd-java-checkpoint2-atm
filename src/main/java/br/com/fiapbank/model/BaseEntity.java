@@ -4,6 +4,8 @@ import java.time.LocalDate;
 import java.util.Objects;
 import java.util.UUID;
 
+// classe base de todas as entidades: garante id unico (UUID) e
+// data de criacao. cada entidade herda igualdade por id.
 public abstract class BaseEntity {
 
     private final UUID id;

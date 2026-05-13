@@ -6,6 +6,8 @@ import br.com.fiapbank.model.Movimentacao;
 
 import java.util.List;
 
+// service que expoe as operacoes da conta para a camada de apresentacao
+// (deposito, saque, saldo, historico) sem vazar detalhes do model.
 public class ContaService {
 
     private final Conta conta;

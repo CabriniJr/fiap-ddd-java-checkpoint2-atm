@@ -4,6 +4,8 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Objects;
 
+// VO que representa dinheiro com seguranca: usa BigDecimal com escala 2,
+// nao aceita valor negativo e expoe operacoes (somar, subtrair, comparar).
 public class Dinheiro {
 
     public static final Dinheiro ZERO = new Dinheiro(BigDecimal.ZERO);

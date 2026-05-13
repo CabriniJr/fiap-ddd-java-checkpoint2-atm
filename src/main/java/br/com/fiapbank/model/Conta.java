@@ -7,6 +7,9 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
+// classe base das contas. protege o saldo, mantem o historico de
+// movimentacoes e define o algoritmo do saque via Template Method
+// (cada subclasse aplica a sua propria regra de taxa).
 public abstract class Conta extends BaseEntity {
 
     protected final Cliente cliente;
@@ -37,6 +40,10 @@ public abstract class Conta extends BaseEntity {
         depositar(valor);
     }
 
+    // Template Method do saque:
+    //   1) verificar saldo
+    //   2) debitar e registrar a movimentacao do tipo SAQUE
+    //   3) aplicar a taxa especifica de cada tipo de conta
     public final void realizarSaque(Dinheiro valor) {
         garantirAtiva();
         if (valor == null || valor.ehZero()) {

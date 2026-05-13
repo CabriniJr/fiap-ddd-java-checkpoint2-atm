@@ -6,6 +6,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+// repositorio em memoria que guarda as contas criadas no banco.
+// busca por nome do cliente (case-insensitive) para autenticar o login.
 public class ContaRepository {
 
     private final List<Conta> contas = new ArrayList<>();

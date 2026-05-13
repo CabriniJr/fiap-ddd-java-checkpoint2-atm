@@ -3,6 +3,8 @@ package br.com.fiapbank.model;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
+// VO de uma operacao registrada no historico da conta:
+// guarda quando aconteceu, o tipo (DEPOSITO/SAQUE/TAXA/RENDIMENTO) e o valor.
 public class Movimentacao {
 
     private final LocalDateTime dataHora;

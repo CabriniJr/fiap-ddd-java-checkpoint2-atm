@@ -1,5 +1,7 @@
 package br.com.fiapbank.presentation;
 
+// textos e logo usados pelas telas do terminal, centralizados aqui
+// para facilitar manutencao (mesmo padrao usado no CP1).
 public enum Mensagens {
 
     LOGO("""

@@ -10,6 +10,8 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Scanner;
 
+// controla o menu pos-login: [1] saldo [2] deposito [3] saque
+// [4] historico [5] sair. so captura entrada e chama os services.
 public class TerminalBancarioController {
 
     private static final String SEPARADOR = "─".repeat(50);
