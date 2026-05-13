@@ -2,12 +2,13 @@ package br.com.fiapbank.model;
 
 import java.math.BigDecimal;
 
+// conta poupanca: nao cobra taxa em saque e rende 1% ao mes (RENDIMENTO).
 public class ContaPoupanca extends Conta {
 
     public static final BigDecimal RENDIMENTO_MENSAL = new BigDecimal("1.0");
 
     public ContaPoupanca(Cliente cliente, ContaAcesso contaAcesso, Dinheiro saldoInicial) {
-        super(cliente, contaAcesso, saldoInicial, 1.0d);
+        super(cliente, contaAcesso, saldoInicial, Double.valueOf("1.0"));
     }
 
     @Override
